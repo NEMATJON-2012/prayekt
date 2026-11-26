@@ -20,6 +20,12 @@ fastapi-postgres-crud/
 │   ├── conftest.py      # test bazasi va fixture'lar
 │   ├── test_birinchi.py # eng oddiy test
 │   └── test_items.py    # CRUD + validatsiya testlari
+├── frontend/            # 5-bosqich: React (Vite) sahifa
+│   ├── package.json, vite.config.js, index.html
+│   └── src/
+│       ├── main.jsx, App.jsx, App.css
+│       ├── api.js       # backend bilan aloqa (fetch)
+│       └── components/  # ItemForm.jsx, ItemList.jsx
 ├── pytest.ini
 ├── requests.http        # VS Code (REST Client) uchun tayyor so'rovlar
 ├── sql/
@@ -84,6 +90,24 @@ pytest --cov=app --cov-report=term-missing      # coverage
 ```
 
 Kutilgan natija: 16 ta test o'tadi.
+
+## Frontend (React)
+
+Node.js 20.19+ kerak (`node --version` bilan tekshiring). Backend ishlab turishi shart.
+
+```
+# 1-terminal (loyiha papkasi, venv yoqilgan)
+uvicorn app.main:app --reload
+
+# 2-terminal
+cd frontend
+npm install
+npm run dev
+```
+
+Brauzerda http://localhost:5173 ni oching. Sahifada mahsulot qo'shish, tahrirlash, o'chirish va sahifalash (10 tadan) ishlaydi.
+
+Backend manzili `frontend/src/api.js` ichidagi `API_URL` da yozilgan. CORS ruxsati `app/main.py` da (faqat 5173-port uchun).
 
 ## Eslatma
 
